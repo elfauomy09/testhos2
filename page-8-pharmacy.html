@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharmacy | MedCore HMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="pharmacy">
+  <main>
+    <div class="page-head">
+      <div><h1>Pharmacy</h1><p class="muted">Inventory and prescriptions waiting to be dispensed</p></div>
+      <button class="btn btn-primary" data-open="medDialog">Add medicine</button>
+    </div>
+    <div class="stats" data-detail="/pharmacy/stats">
+      <div class="stat s-blue"><strong data-bind="totalMedicines" data-type="number">-</strong><span>Total medicines</span></div>
+      <div class="stat s-amber"><strong data-bind="lowStock" data-type="number">-</strong><span>Low stock</span></div>
+      <div class="stat s-red"><strong data-bind="expiringSoon" data-type="number">-</strong><span>Expiring soon</span></div>
+    </div>
+
+    <section class="card" style="margin-top:20px">
+      <h2>Prescriptions to dispense</h2>
+      <div class="table-wrap">
+        <table id="pendingTable" data-endpoint="/prescriptions?status=Pending" data-id="prescriptionId" data-dispense="/prescriptions/{rowId}/dispense">
+          <thead><tr><th data-field="patientName">Patient</th><th data-field="medications">Medications</th><th data-field="status" data-type="status">Status</th><th data-type="actions" data-actions="dispense"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" hidden>No prescriptions waiting.</p>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <h2>Inventory</h2>
+      <div class="toolbar">
+        <input type="search" placeholder="Search by medicine name" aria-label="Search medicines" data-table="medTable">
+        <select aria-label="Stock status" data-table="medTable" data-col="5"><option value="">All stock levels</option><option>In stock</option><option>Low stock</option><option>Out of stock</option></select>
+      </div>
+      <div class="table-wrap">
+        <table id="medTable" data-endpoint="/medications" data-id="medicationId" data-dialog="medDialog">
+          <thead><tr>
+            <th data-field="medicationId">#</th><th data-field="name">Name</th><th data-field="expiryDate" data-type="date">Expiry date</th>
+            <th data-field="unitPrice" data-type="money">Unit price</th><th data-field="stockQuantity" data-type="number">Stock</th>
+            <th data-field="stockQuantity" data-type="stock">Status</th><th data-type="actions" data-actions="edit delete">Actions</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" hidden>No medicines found.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="medDialog">
+    <form data-endpoint="/medications" data-toast="Medicine saved">
+      <h2 data-add="Add medicine" data-edit="Edit medicine">Add medicine</h2>
+      <div class="form-grid">
+        <label class="full">Name<input name="name" required></label>
+        <label>Expiry date<input type="date" name="expiryDate" required></label>
+        <label>Unit price ($)<input type="number" step="0.01" min="0" name="unitPrice" required></label>
+        <label>Stock quantity<input type="number" min="0" name="stockQuantity" required></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary">Save medicine</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

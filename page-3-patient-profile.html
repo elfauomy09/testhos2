@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient profile | MedCore HMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="patients">
+  <main data-detail="/patients/{id}">
+    <div class="page-head">
+      <div><h1>Patient profile</h1><p class="muted"><a href="page-2-patients.html">Patients</a> / <span data-bind="fullName"></span></p></div>
+    </div>
+    <div class="alert" data-show-if="allergies" hidden><strong>Allergies:</strong> <span data-bind="allergies"></span>. Check before prescribing.</div>
+    <section class="card profile">
+      <span class="avatar" data-bind="initials"></span>
+      <dl>
+        <div><dt>Full name</dt><dd data-bind="fullName"></dd></div>
+        <div><dt>Patient ID</dt><dd>P-<span data-bind="patientId"></span></dd></div>
+        <div><dt>Email</dt><dd data-bind="email"></dd></div>
+        <div><dt>Gender</dt><dd data-bind="gender"></dd></div>
+        <div><dt>Date of birth</dt><dd data-bind="dateOfBirth" data-type="date"></dd></div>
+        <div><dt>Blood type</dt><dd data-bind="bloodType"></dd></div>
+      </dl>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="history">Medical history</button>
+      <button class="tab" data-tab="rx">Prescriptions</button>
+      <button class="tab" data-tab="appts">Appointments</button>
+    </div>
+    <section class="card panel" id="history">
+      <ul class="timeline" data-endpoint="/patients/{id}/medical-records" data-item='<strong>{diagnosis}</strong><br><span class="muted">{createdAt|date} - {doctorName}</span>' data-empty="No medical history yet."></ul>
+    </section>
+    <section class="card panel" id="rx" hidden>
+      <div class="table-wrap">
+        <table data-endpoint="/patients/{id}/prescriptions">
+          <thead><tr><th data-field="issuedDate" data-type="date">Issued</th><th data-field="medications">Medications</th><th data-field="instructions">Instructions</th><th data-field="status" data-type="status">Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" hidden>No prescriptions found.</p>
+      </div>
+    </section>
+    <section class="card panel" id="appts" hidden>
+      <div class="table-wrap">
+        <table data-endpoint="/patients/{id}/appointments">
+          <thead><tr><th data-field="appointmentDate" data-type="date">Date</th><th data-field="startTime,endTime" data-type="timerange">Time</th><th data-field="doctorName">Doctor</th><th data-field="status" data-type="status">Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" hidden>No appointments found.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

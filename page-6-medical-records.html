@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medical records | MedCore HMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="records">
+  <main>
+    <div class="page-head">
+      <div><h1>Medical records</h1><p class="muted">Symptoms, diagnoses and treatment plans</p></div>
+    </div>
+    <div class="grid-2" style="margin-top:0">
+      <section class="card">
+        <h2>Records</h2>
+        <div class="toolbar"><input type="search" placeholder="Search by patient, doctor or diagnosis" aria-label="Search records" data-table="recordsTable"></div>
+        <div class="table-wrap">
+          <table id="recordsTable" data-endpoint="/medical-records">
+            <thead><tr><th data-field="createdAt" data-type="date">Date</th><th data-field="patientName">Patient</th><th data-field="doctorName">Doctor</th><th data-field="diagnosis">Diagnosis</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty" hidden>No records found.</p>
+        </div>
+      </section>
+      <section class="card">
+        <h2>New record</h2>
+        <form data-endpoint="/medical-records" data-toast="Record saved">
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <label>Appointment<select name="appointmentId" required data-options="/appointments?withoutRecord=true" data-label="{patientName} - {appointmentDate|date}" data-value="appointmentId"><option value="">Select appointment</option></select></label>
+            <label>Symptoms<textarea name="symptoms" rows="3" required></textarea></label>
+            <label>Diagnosis<textarea name="diagnosis" rows="2" required></textarea></label>
+            <label>Treatment plan<textarea name="treatmentPlan" rows="3"></textarea></label>
+          </div>
+          <button class="btn btn-primary">Save record</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

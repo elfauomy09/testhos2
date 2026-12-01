@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointments | MedCore HMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="appointments">
+  <main>
+    <div class="page-head">
+      <div><h1>Appointments</h1><p class="muted">Pick a day on the calendar to book</p></div>
+      <button class="btn btn-primary" data-open="appointmentDialog">New appointment</button>
+    </div>
+    <div class="grid-2" style="margin-top:0">
+      <section class="card">
+        <h2>Schedule</h2>
+        <div class="toolbar">
+          <input type="search" placeholder="Search by patient or doctor" aria-label="Search appointments" data-table="apptTable">
+          <select aria-label="Status" data-table="apptTable" data-col="4"><option value="">All statuses</option><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select>
+        </div>
+        <div class="table-wrap">
+          <table id="apptTable" data-endpoint="/appointments">
+            <thead><tr>
+              <th data-field="appointmentDate" data-type="date">Date</th><th data-field="startTime,endTime" data-type="timerange">Time</th>
+              <th data-field="patientName">Patient</th><th data-field="doctorName">Doctor</th>
+              <th data-field="status" data-type="status">Status</th><th data-field="notes">Notes</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty" hidden>No appointments found.</p>
+        </div>
+      </section>
+      <section class="card"><div id="calendar" data-endpoint="/appointments/booked-days"></div></section>
+    </div>
+  </main>
+
+  <dialog id="appointmentDialog">
+    <form data-endpoint="/appointments" data-toast="Appointment booked">
+      <h2>New appointment</h2>
+      <div class="form-grid">
+        <label>Patient<select name="patientId" required data-options="/patients" data-label="{fullName}" data-value="patientId"><option value="">Select patient</option></select></label>
+        <label>Doctor<select name="doctorId" required data-options="/doctors" data-label="{fullName} - {specialization}" data-value="doctorId"><option value="">Select doctor</option></select></label>
+        <label>Date<input type="date" name="appointmentDate" required></label>
+        <label>Start time<input type="time" name="startTime" required></label>
+        <label>End time<input type="time" name="endTime" required></label>
+        <label class="full">Notes<textarea name="notes" rows="2"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary">Book appointment</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

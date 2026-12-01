@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prescriptions | MedCore HMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="prescriptions">
+  <main>
+    <div class="page-head">
+      <div><h1>Prescriptions</h1><p class="muted">Manage patient prescriptions</p></div>
+      <button class="btn btn-primary" data-open="rxDialog">New prescription</button>
+    </div>
+    <section class="card">
+      <div class="toolbar">
+        <input type="search" placeholder="Search by patient or doctor" aria-label="Search prescriptions" data-table="rxTable">
+        <select aria-label="Status" data-table="rxTable" data-col="4"><option value="">All statuses</option><option>Pending</option><option>Dispensed</option></select>
+      </div>
+      <div class="table-wrap">
+        <table id="rxTable" data-endpoint="/prescriptions" data-id="prescriptionId">
+          <thead><tr>
+            <th data-field="prescriptionId">#</th><th data-field="patientName">Patient</th><th data-field="doctorName">Doctor</th>
+            <th data-field="issuedDate" data-type="date">Issued</th><th data-field="status" data-type="status">Status</th>
+            <th data-field="instructions">Instructions</th><th data-type="actions" data-actions="delete">Actions</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" hidden>No prescriptions found.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="rxDialog">
+    <form data-endpoint="/prescriptions" data-toast="Prescription saved">
+      <h2>New prescription</h2>
+      <div class="form-grid">
+        <label class="full">Patient<select name="patientId" required data-options="/patients" data-label="{fullName}" data-value="patientId"><option value="">Select patient</option></select></label>
+        <label class="full">Doctor<select name="doctorId" required data-options="/doctors" data-label="{fullName} - {specialization}" data-value="doctorId"><option value="">Select doctor</option></select></label>
+        <label class="full">Medication<select name="medicationId" required data-options="/medications" data-label="{name}" data-value="medicationId"><option value="">Select medication</option></select></label>
+        <label>Quantity<input type="number" name="quantity" min="1" required></label>
+        <label>Frequency<input name="frequency" placeholder="e.g. 2 times a day" required></label>
+        <label>Duration<input name="duration" placeholder="e.g. 7 days" required></label>
+        <label class="full">Instructions<textarea name="instructions" rows="2"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary">Save prescription</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

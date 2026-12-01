@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient portal | MedCore HMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="portal">
+  <main data-detail="/portal/summary?patientId={id}">
+    <div class="page-head">
+      <div><h1>Hello, <span data-bind="fullName"></span></h1><p class="muted">Take care of your health with MedCore.</p></div>
+    </div>
+    <div class="action-cards">
+      <button data-open="bookDialog"><strong>Book appointment</strong><span class="muted">Choose a doctor, date and time</span></button>
+      <a href="page-5-appointments.html"><strong>My appointments</strong><span class="muted"><span data-bind="upcomingAppointments">0</span> upcoming</span></a>
+      <a href="page-6-medical-records.html"><strong>Medical records</strong><span class="muted">View your history</span></a>
+      <a href="page-7-prescriptions.html"><strong>My prescriptions</strong><span class="muted"><span data-bind="activePrescriptions">0</span> active</span></a>
+    </div>
+    <div class="grid-2">
+      <section class="card">
+        <h2>Next appointments</h2>
+        <ul class="list" data-endpoint="/portal/appointments?patientId={id}" data-item='<span><strong>{doctorName}</strong><br><span class="muted">{specialization}</span></span><span>{appointmentDate|date} - {startTime|time}</span>' data-empty="No upcoming appointments."></ul>
+        <p class="muted" style="margin-top:12px">Your request is confirmed once the doctor approves it, usually within 24 hours.</p>
+      </section>
+      <section class="card">
+        <h2>Current prescriptions</h2>
+        <ul class="list" data-endpoint="/portal/prescriptions?patientId={id}" data-item='{medications} <span class="muted">{status}</span>' data-empty="No prescriptions yet."></ul>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="bookDialog">
+    <form data-endpoint="/appointments" data-toast="Request sent. Waiting for doctor confirmation">
+      <h2>Book appointment</h2>
+      <input type="hidden" name="patientId" value="1" data-fill-id>
+      <div class="form-grid">
+        <label class="full">Doctor<select name="doctorId" required data-options="/doctors" data-label="{fullName} - {specialization}" data-value="doctorId"><option value="">Select doctor</option></select></label>
+        <label>Date<input type="date" name="appointmentDate" required></label>
+        <label>Start time<input type="time" name="startTime" required></label>
+        <label class="full">Notes<textarea name="notes" rows="2"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary">Send request</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

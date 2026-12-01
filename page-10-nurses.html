@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nurses | MedCore HMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="nurses">
+  <main>
+    <div class="page-head">
+      <div><h1>Nurses</h1><p class="muted">Shifts, departments and licenses</p></div>
+      <button class="btn btn-primary" data-open="nurseDialog">Add nurse</button>
+    </div>
+    <section class="card">
+      <div class="toolbar"><input type="search" placeholder="Search by name, department or license" aria-label="Search nurses" data-table="nursesTable"></div>
+      <div class="table-wrap">
+        <table id="nursesTable" data-endpoint="/nurses" data-id="nurseId" data-dialog="nurseDialog">
+          <thead><tr>
+            <th data-field="nurseId">#</th><th data-field="fullName">Full name</th><th data-field="email">Email</th>
+            <th data-field="shift">Shift</th><th data-field="department">Department</th><th data-field="licenseNumber">License number</th>
+            <th data-field="isActive" data-type="status">Status</th><th data-type="actions" data-actions="edit delete">Actions</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" hidden>No nurses found.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="nurseDialog">
+    <form data-endpoint="/nurses" data-toast="Nurse saved">
+      <h2 data-add="Add nurse" data-edit="Edit nurse">Add nurse</h2>
+      <div class="form-grid">
+        <label class="full">Full name<input name="fullName" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label data-new-only>Password<input type="password" name="password" autocomplete="new-password" data-new-only required></label>
+        <label>Shift<select name="shift" required><option>Morning</option><option>Evening</option><option>Night</option></select></label>
+        <label>Department<input name="department" required></label>
+        <label class="full">License number<input name="licenseNumber" required></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary">Save nurse</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

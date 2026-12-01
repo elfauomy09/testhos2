@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctors | MedCore HMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="doctors">
+  <main>
+    <div class="page-head">
+      <div><h1>Doctors</h1><p class="muted">Specializations, fees and weekly schedules</p></div>
+      <button class="btn btn-primary" data-open="doctorDialog">Add doctor</button>
+    </div>
+    <section class="card">
+      <div class="toolbar">
+        <input type="search" placeholder="Search by name or license number" aria-label="Search doctors" data-table="doctorsTable">
+        <input type="search" placeholder="Filter by specialization" aria-label="Specialization" data-table="doctorsTable">
+      </div>
+      <div class="table-wrap">
+        <table id="doctorsTable" data-endpoint="/doctors" data-id="doctorId" data-dialog="doctorDialog">
+          <thead><tr>
+            <th data-field="doctorId">#</th><th data-field="fullName">Full name</th><th data-field="specialization">Specialization</th>
+            <th data-field="licenseNumber">License number</th><th data-field="price" data-type="money">Fee</th>
+            <th data-field="workingDays">Working days</th>
+            <th data-field="isAvailable" data-type="status" data-true="Available" data-false="Unavailable">Availability</th>
+            <th data-type="actions" data-actions="schedule edit delete">Actions</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" hidden>No doctors found.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="doctorDialog">
+    <form data-endpoint="/doctors" data-toast="Doctor saved">
+      <h2 data-add="Add doctor" data-edit="Edit doctor">Add doctor</h2>
+      <div class="form-grid">
+        <label class="full">Full name<input name="fullName" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label data-new-only>Password<input type="password" name="password" autocomplete="new-password" data-new-only required></label>
+        <label>Specialization<input name="specialization" required></label>
+        <label>License number<input name="licenseNumber" required></label>
+        <label>Consultation fee ($)<input type="number" name="price" min="0" step="0.01" required></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary">Save doctor</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="scheduleDialog">
+    <form data-endpoint="/doctors/{parent}/schedules" data-toast="Schedule added">
+      <h2>Add working hours</h2>
+      <div class="form-grid">
+        <label class="full">Day<select name="dayOfWeek" required><option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label>
+        <label>Start time<input type="time" name="startTime" required></label>
+        <label>End time<input type="time" name="endTime" required></label>
+        <label class="full"><span><input type="checkbox" name="isAvailable" checked style="width:auto"> Available on this day</span></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary">Save schedule</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
